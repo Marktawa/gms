@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width,initial-scale=1" />
+	<title>Grandma School</title>
+	<style>
+		/* Colors: white, black, accent */
+		:root{
+			--bg:#ffffff;
+			--text:#000000;
+			--accent:#2A9D8F;
+		}
+		html,body{height:100%;}
+		body{
+			margin:0;
+			font-family: Arial, Helvetica, sans-serif;
+			background:var(--bg);
+			color:var(--text);
+			-webkit-font-smoothing:antialiased;
+			-moz-osx-font-smoothing:grayscale;
+		}
+		a{color:var(--accent);text-decoration:none}
+		header{
+			display:flex;
+			align-items:center;
+			justify-content:space-between;
+			padding:18px 24px;
+			border-bottom:1px solid #eee;
+		}
+		.brand{font-weight:700;letter-spacing:0.2px}
+		nav{
+			display:flex;
+			align-items:center;
+			gap:28px;
+		}
+		nav a{color:var(--text);font-weight:600}
+		.menu-link{
+			cursor:pointer;
+			background:none;
+			border:none;
+			color:var(--text);
+			font-weight:700;
+			padding:8px 12px;
+		}
+		/* Dropdown container */
+		.dropdown{
+			position:relative;
+		}
+		.dropdown-panel{
+			display:none;
+			position:absolute;
+			right:0;
+			top:40px;
+			background:var(--bg);
+			border:1px solid #e6e6e6;
+			min-width:160px;
+			z-index:20;
+		}
+		.dropdown-panel a{
+			display:block;
+			padding:10px 14px;
+			color:var(--text);
+			border-bottom:1px solid #f5f5f5;
+		}
+		.dropdown-panel a:last-child{border-bottom:none}
+
+		/* Hero */
+		.hero{
+			display:grid;
+			grid-template-columns:1fr 1fr;
+			align-items:center;
+			gap:40px;
+			padding:48px 24px;
+			max-width:1100px;
+			margin:0 auto;
+		}
+		.hero-img{
+			width:100%;
+			height:420px;
+			background-position:center;
+			background-size:cover;
+			background-repeat:no-repeat;
+		}
+		.hero-content h1{
+			margin:0 0 14px 0;
+			font-size:32px;
+		}
+		.hero-content p{
+			margin:0 0 18px 0;
+			line-height:1.6;
+			color:var(--text);
+			max-width:560px;
+		}
+		.hero-content a.cta{display:inline-block;padding:10px 16px;background:var(--accent);color:#ffffff}
+
+		/* Layout breakpoints: two breakpoints */
+		@media (max-width:900px){
+			.hero{grid-template-columns:1fr;gap:24px;padding:32px 20px}
+			.hero-img{height:300px}
+			nav{display:none}
+		}
+		@media (max-width:600px){
+			header{padding:12px 16px}
+			.hero-img{height:220px}
+			.hero-content h1{font-size:24px}
+		}
+		/* Utility show for dropdown */
+		.dropdown.open .dropdown-panel{display:block}
+	</style>
+</head>
+<body>
+	<header>
+		<div class="brand">Grandma School</div>
+
+		<nav aria-label="Primary navigation">
+			<a href="#services">Services</a>
+			<a href="#news">News</a>
+			<a href="#about">About</a>
+			<a href="#contact">Contact</a>
+		</nav>
+
+		<div class="dropdown" id="menuDropdown">
+			<button class="menu-link" id="menuButton" aria-haspopup="true" aria-expanded="false">MENU</button>
+			<div class="dropdown-panel" role="menu" aria-label="Menu links">
+				<a href="#services">Services</a>
+				<a href="#news">News</a>
+				<a href="#about">About</a>
+				<a href="#contact">Contact</a>
+			</div>
+		</div>
+	</header>
+
+	<main>
+		<section class="hero" aria-labelledby="welcome-heading">
+			<div class="hero-img" role="img" aria-label="Students and teachers">
+				<img src="https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?q=80&w=1200&auto=format&fit=crop" alt="Grandma School" style="width:100%;height:100%;object-fit:cover;display:block">
+			</div>
+			<div class="hero-content">
+				<h1 id="welcome-heading">Welcome to Grandma School</h1>
+				<p>
+					At Grandma School we celebrate lifelong learning in a warm, caring environment. Whether you're here to explore new skills,
+					enjoy community activities, or simply share stories, our doors are open to everyone. Join us to learn, laugh, and grow together.
+				</p>
+				<a class="cta" href="#about">Learn More</a>
+			</div>
+		</section>
+	</main>
+
+	<script>
+		(function(){
+			var menuButton = document.getElementById('menuButton');
+			var dropdown = document.getElementById('menuDropdown');
+			function toggleMenu(){
+				var open = dropdown.classList.toggle('open');
+				menuButton.setAttribute('aria-expanded', open ? 'true' : 'false');
+			}
+			menuButton.addEventListener('click', function(e){
+				e.stopPropagation();
+				toggleMenu();
+			});
+			// Close when clicking outside
+			document.addEventListener('click', function(){
+				if(dropdown.classList.contains('open')){
+					dropdown.classList.remove('open');
+					menuButton.setAttribute('aria-expanded','false');
+				}
+			});
+			// Keyboard accessibility: close on Escape
+			document.addEventListener('keydown', function(e){
+				if(e.key === 'Escape' && dropdown.classList.contains('open')){
+					dropdown.classList.remove('open');
+					menuButton.setAttribute('aria-expanded','false');
+					menuButton.focus();
+				}
+			});
+		})();
+	</script>
+</body>
+</html>
+

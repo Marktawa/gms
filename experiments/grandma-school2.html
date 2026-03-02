@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grandma School</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream:   #fdf6ec;
+      --warm:    #f5e8d0;
+      --brown:   #5c3d2e;
+      --rust:    #c0522b;
+      --gold:    #d4943a;
+      --text:    #2a1a0e;
+      --muted:   #7a5c44;
+      --white:   #ffffff;
+
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font-body:    'DM Sans', sans-serif;
+
+      /* Breakpoints (used via media queries below):
+         sm  ≥ 480px
+         md  ≥ 768px
+         lg  ≥ 1200px  */
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--cream);
+      color: var(--text);
+      font-size: 16px;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ──────────────────────────────────────
+       HEADER
+    ────────────────────────────────────── */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--white);
+      border-bottom: 2px solid var(--warm);
+      padding: 0 1.25rem;
+    }
+
+    .header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    /* Logo */
+    .logo {
+      text-decoration: none;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+      flex-shrink: 0;
+    }
+    .logo-main {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--brown);
+      letter-spacing: -0.02em;
+    }
+    .logo-sub {
+      font-size: 0.65rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 500;
+    }
+
+    /* Centre nav */
+    .nav-centre {
+      display: none;
+      gap: 2.25rem;
+      list-style: none;
+    }
+    .nav-centre a {
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      position: relative;
+      padding-bottom: 3px;
+    }
+    .nav-centre a::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 0; height: 2px;
+      background: var(--rust);
+    }
+    .nav-centre a:hover { color: var(--brown); }
+    .nav-centre a:hover::after { width: 100%; }
+
+    /* Menu button */
+    .menu-wrap { position: relative; }
+    .menu-btn {
+      background: var(--rust);
+      color: var(--white);
+      border: none;
+      cursor: pointer;
+      font-family: var(--font-body);
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 0.55rem 1.2rem;
+      border-radius: 2px;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .menu-btn svg { width: 14px; height: 14px; flex-shrink: 0; }
+
+    /* Dropdown */
+    .dropdown {
+      display: none;
+      position: absolute;
+      top: calc(100% + 12px);
+      right: 0;
+      background: var(--white);
+      border: 1.5px solid var(--warm);
+      border-radius: 4px;
+      box-shadow: 0 8px 32px rgba(92,61,46,.12);
+      min-width: 180px;
+      overflow: hidden;
+    }
+    .dropdown.open { display: block; }
+    .dropdown a {
+      display: block;
+      padding: 0.75rem 1.25rem;
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--text);
+      letter-spacing: 0.04em;
+      border-bottom: 1px solid var(--warm);
+    }
+    .dropdown a:last-child { border-bottom: none; }
+    .dropdown a:hover { background: var(--cream); color: var(--rust); }
+
+    /* ──────────────────────────────────────
+       HERO
+    ────────────────────────────────────── */
+    .hero {
+      min-height: calc(100vh - 70px);
+      display: grid;
+      grid-template-columns: 1fr;
+    }
+
+    /* Image column */
+    .hero-image {
+      position: relative;
+      overflow: hidden;
+      min-height: 320px;
+      order: -1; /* image on top on mobile */
+    }
+    .hero-image img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .hero-image::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(92,61,46,.25) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    /* Decorative badge on image */
+    .hero-badge {
+      position: absolute;
+      bottom: 1.5rem;
+      left: 1.5rem;
+      background: var(--rust);
+      color: var(--white);
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 0.95rem;
+      padding: 0.6rem 1rem;
+      border-radius: 2px;
+      box-shadow: 0 4px 16px rgba(192,82,43,.35);
+      z-index: 2;
+    }
+
+    /* Text column */
+    .hero-text {
+      background: var(--cream);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 3rem 1.5rem 3rem;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.2rem;
+    }
+    .hero-eyebrow::before {
+      content: '';
+      width: 32px; height: 2px;
+      background: var(--gold);
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.2rem, 6vw, 3.6rem);
+      font-weight: 700;
+      line-height: 1.12;
+      color: var(--brown);
+      margin-bottom: 1.4rem;
+    }
+    .hero-title em {
+      font-style: italic;
+      color: var(--rust);
+    }
+
+    .hero-body {
+      font-size: 1.05rem;
+      color: var(--muted);
+      max-width: 480px;
+      margin-bottom: 2.2rem;
+      line-height: 1.75;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .btn-primary {
+      background: var(--rust);
+      color: var(--white);
+      text-decoration: none;
+      padding: 0.85rem 2rem;
+      font-size: 0.88rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border-radius: 2px;
+    }
+    .btn-primary:hover { background: var(--brown); }
+
+    .btn-ghost {
+      color: var(--brown);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      border-bottom: 2px solid var(--gold);
+      padding-bottom: 2px;
+    }
+    .btn-ghost:hover { color: var(--rust); border-color: var(--rust); }
+
+    /* Stats strip */
+    .hero-stats {
+      display: flex;
+      gap: 2rem;
+      margin-top: 3rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--warm);
+    }
+    .stat-item {}
+    .stat-num {
+      font-family: var(--font-display);
+      font-size: 1.7rem;
+      font-weight: 700;
+      color: var(--brown);
+      line-height: 1;
+    }
+    .stat-label {
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 0.25rem;
+    }
+
+    /* ──────────────────────────────────────
+       BREAKPOINT: sm  ≥ 480px
+    ────────────────────────────────────── */
+    @media (min-width: 480px) {
+      .hero-text {
+        padding: 3.5rem 2.5rem;
+      }
+    }
+
+    /* ──────────────────────────────────────
+       BREAKPOINT: md  ≥ 768px
+    ────────────────────────────────────── */
+    @media (min-width: 768px) {
+      .hero {
+        grid-template-columns: 1fr 1fr;
+      }
+      .hero-image {
+        order: 0; /* image back to left */
+        min-height: unset;
+      }
+      .hero-text {
+        padding: 4rem 3rem;
+      }
+    }
+
+    /* ──────────────────────────────────────
+       BREAKPOINT: lg  ≥ 1200px
+    ────────────────────────────────────── */
+    @media (min-width: 1200px) {
+      header { padding: 0 2.5rem; }
+
+      .nav-centre {
+        display: flex;
+      }
+
+      .hero-text {
+        padding: 5rem 4.5rem;
+      }
+
+      .hero-badge {
+        bottom: 2.5rem;
+        left: 2.5rem;
+        font-size: 1.05rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═══════════════════════════
+       HEADER
+  ════════════════════════════ -->
+  <header>
+    <div class="header-inner">
+
+      <!-- Logo -->
+      <a href="#" class="logo">
+        <span class="logo-main">Grandma School</span>
+        <span class="logo-sub">Est. 1984 · Learning with Heart</span>
+      </a>
+
+      <!-- Centre Nav (visible lg+) -->
+      <ul class="nav-centre">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#news">News</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <!-- Menu Button + Dropdown -->
+      <div class="menu-wrap">
+        <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="dropdown">
+          <svg viewBox="0 0 16 16" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <rect y="2"  width="16" height="2" rx="1"/>
+            <rect y="7"  width="16" height="2" rx="1"/>
+            <rect y="12" width="16" height="2" rx="1"/>
+          </svg>
+          Menu
+        </button>
+        <nav class="dropdown" id="dropdown" role="menu">
+          <a href="#services" role="menuitem">Services</a>
+          <a href="#news"     role="menuitem">News</a>
+          <a href="#about"    role="menuitem">About Us</a>
+          <a href="#why"      role="menuitem">Why Choose Us</a>
+          <a href="#testimonials" role="menuitem">Testimonials</a>
+          <a href="#gallery"  role="menuitem">Gallery</a>
+          <a href="#contact"  role="menuitem">Contact Us</a>
+        </nav>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- ═══════════════════════════
+       HERO
+  ════════════════════════════ -->
+  <section class="hero" aria-label="Welcome hero">
+
+    <!-- Left: Image -->
+    <div class="hero-image">
+      <img
+        src="https://images.unsplash.com/photo-1544717305-996b815c338c?w=900&q=80&auto=format&fit=crop"
+        alt="Children learning together in a warm classroom"
+        loading="eager"
+      />
+      <span class="hero-badge">"Where wisdom meets wonder"</span>
+    </div>
+
+    <!-- Right: Text -->
+    <div class="hero-text">
+      <span class="hero-eyebrow">Welcome to Grandma School</span>
+
+      <h1 class="hero-title">
+        A Place Where<br/>
+        <em>Every Child</em><br/>
+        Truly Belongs
+      </h1>
+
+      <p class="hero-body">
+        At Grandma School, we believe education is more than lessons — it's warmth, belonging, and wonder. Our nurturing educators guide young learners through a rich, caring environment where curiosity is celebrated every single day.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#about" class="btn-primary">Discover Our Story</a>
+        <a href="#services" class="btn-ghost">Our Programmes ›</a>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat-item">
+          <div class="stat-num">40+</div>
+          <div class="stat-label">Years of Care</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">1,200</div>
+          <div class="stat-label">Graduates</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">98%</div>
+          <div class="stat-label">Parent Satisfaction</div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <script>
+    const btn = document.getElementById('menuBtn');
+    const drop = document.getElementById('dropdown');
+
+    btn.addEventListener('click', () => {
+      const open = drop.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open);
+    });
+
+    // Close when a link inside dropdown is clicked
+    drop.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        drop.classList.remove('open');
+        btn.setAttribute('aria-expanded', false);
+      });
+    });
+
+    // Close on outside click
+    document.addEventListener('click', e => {
+      if (!btn.contains(e.target) && !drop.contains(e.target)) {
+        drop.classList.remove('open');
+        btn.setAttribute('aria-expanded', false);
+      }
+    });
+  </script>
+
+</body>
+</html>
